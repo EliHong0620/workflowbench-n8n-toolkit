@@ -10,15 +10,18 @@
 Comparing workflow automation bills in 2026 is messy because every vendor bills on a different unit: **Tasks** (Zapier, Pabbly), **Credits** (Make, Activepieces, Gumloop, Lindy), **Executions** (n8n Cloud), **CPU-seconds** (Latenode), or flat **VPS infrastructure** (self-hosted n8n / Activepieces).
 
 This MIT-licensed repository publishes:
-1. **Machine-readable December 2026 pricing data** across 8 platforms (10 cloud & self-hosted setups) in [`data/pricing-2026-summary.json`](./data/pricing-2026-summary.json).
-2. **Two free, real-instance-tested n8n v3.7.6 workflows** (both using native **Bearer Auth**, zero `$env` references, and safe `.invalid` webhook placeholders so they run cleanly with `N8N_BLOCK_ENV_ACCESS_IN_NODE=true`):
+1. **Machine-readable December 2026 pricing data** across 8 platforms (10 cloud & self-hosted setups) in [`data/pricing-2026-summary.json`](./data/pricing-2026-summary.json) (also hosted live at [`https://blankhz.fun/data/pricing-2026.json`](https://blankhz.fun/data/pricing-2026.json)).
+2. **Three free, real-instance-tested n8n v3.7.6 workflows** (all built with native **Bearer Auth**, zero `$env` references, 3× HTTP retries, and safe `.invalid` webhook placeholders so they run cleanly with `N8N_BLOCK_ENV_ACCESS_IN_NODE=true`):
    - **[`FREE-001` (8 nodes): AI Competitor & RSS Daily Digest](./workflows/free-001-ai-competitor-digest-n8n.json)**
    - **[`FREE-002` (10 nodes): Production Webhook & Error Alert AI Triager](./workflows/free-002-webhook-error-triage-n8n.json)**
+   - **[`FREE-003` (9 nodes): Payment Webhook Revenue Alert, AI Welcome & CRM Sync](./workflows/free-003-payment-order-alert-crm-n8n.json)**
 
-👉 **Free Browser Utilities (100% client-side, zero login):**
+👉 **5 Free Browser Utilities (100% client-side, zero login):**
 - [Interactive 8-Platform Cost Calculator](https://blankhz.fun/calculator) *(1-click Save PNG chart & Copy Markdown Table)*
 - [n8n 2.0+ / 3.x `$env` & Security JSON Auditor + Auto-Fixer](https://blankhz.fun/tools/n8n-json-auditor) *(detects blocked `$env`, leaked keys, exposed webhooks & missing retries locally)*
-- [Self-Hosted n8n Docker Compose + Caddy HTTPS Generator](https://blankhz.fun/tools/n8n-docker-compose-generator) *(SQLite or PostgreSQL 16 + automatic daily backups)*
+- [Self-Hosted n8n Docker Compose + Caddy HTTPS Generator](https://blankhz.fun/tools/n8n-docker-compose-generator) *(SQLite or PostgreSQL 16 + automatic 14-day backups)*
+- [n8n Cron Schedule Builder & Monthly Cost Calculator](https://blankhz.fun/tools/n8n-cron-schedule-builder) *(next 6 UTC run times + pasteable n8n Schedule Trigger JSON)*
+- [All-In AI Workflow Cost Calculator (Platform + BYO LLM Tokens)](https://blankhz.fun/tools/llm-api-workflow-cost-calculator) *(editable $/1M wholesale token rates vs credit-bundled AI agents)*
 
 ---
 
@@ -41,7 +44,7 @@ All figures below match [`data/pricing-2026-summary.json`](./data/pricing-2026-s
 
 ---
 
-## 2. Free Tested n8n Workflows Included in This Repo
+## 2. Three Free Tested n8n v3.7.6 Workflows Included in This Repo
 
 ### `FREE-001` — AI Competitor & RSS Daily Digest (8 Nodes)
 - **File:** [`workflows/free-001-ai-competitor-digest-n8n.json`](./workflows/free-001-ai-competitor-digest-n8n.json) · [Architecture & Setup](https://blankhz.fun/templates/ai-competitor-digest-n8n)
@@ -54,6 +57,12 @@ All figures below match [`data/pricing-2026-summary.json`](./data/pricing-2026-s
 - Receives production error alerts (`POST /webhook/incident-alert`), **redacts `sk-` API keys, Bearer tokens, Slack/GitHub tokens, and card digits BEFORE any LLM call**, filters out dev noise (`0` LLM spend), classifies P1/P2/P3 root causes in strict JSON, routes P1 to on-call vs P2/P3 to engineering Slack/Discord, and responds with structured HTTP 200 JSON.
 
 ![FREE-002 n8n workflow canvas](./assets/free-002-canvas.png)
+
+### `FREE-003` — Payment Webhook Revenue Alert, AI Welcome & CRM Sync (9 Nodes + Setup Guide)
+- **File:** [`workflows/free-003-payment-order-alert-crm-n8n.json`](./workflows/free-003-payment-order-alert-crm-n8n.json) · [Architecture & Webhook I/O Contract](https://blankhz.fun/templates/payment-order-alert-crm-n8n)
+- Accepts Stripe, Creem, LemonSqueezy, or Paddle checkout webhooks (`POST /webhook/payment-event`), skips test-mode & `$0` orders with `0` LLM calls, drafts a warm plain-text customer welcome email & buyer segment in strict JSON, posts a Slack/Discord revenue alert, syncs the record to your CRM webhook, and responds HTTP 200 JSON.
+
+![FREE-003 n8n workflow canvas](./assets/free-003-canvas.png)
 
 ---
 
@@ -77,6 +86,7 @@ All 8 guides on [blankhz.fun/guides](https://blankhz.fun/guides) are free, ad-fr
 Browse [blankhz.fun/templates](https://blankhz.fun/templates) or our [Creem Storefront](https://www.creem.io/stores/workflowbench):
 - **FREE-001 (Free, 8 nodes):** [AI Competitor & RSS Daily Digest](https://blankhz.fun/templates/ai-competitor-digest-n8n) *(in this repo)*
 - **FREE-002 (Free, 10 nodes):** [Production Webhook & Error Alert AI Triager](https://blankhz.fun/templates/webhook-error-triage-n8n) *(in this repo)*
+- **FREE-003 (Free, 9 nodes):** [Payment Webhook Revenue Alert, AI Welcome & CRM Sync](https://blankhz.fun/templates/payment-order-alert-crm-n8n) *(in this repo)*
 - **PRO-001 ($19, 14 nodes):** [AI SEO Research, Brief & Draft Pipeline](https://blankhz.fun/templates/ai-seo-brief-draft-pipeline-n8n)
 - **PRO-002 ($15, 11 nodes):** [B2B Lead Enrichment & Personalized Cold Outreach Engine](https://blankhz.fun/templates/lead-enrichment-cold-outreach-n8n)
 - **PRO-003 ($29, 12 nodes):** [AI Customer Support Triage, KB Draft & Escalation Router](https://blankhz.fun/templates/ai-support-triage-escalation-n8n)
@@ -84,10 +94,13 @@ Browse [blankhz.fun/templates](https://blankhz.fun/templates) or our [Creem Stor
 
 ---
 
-## 5. AI Search Index & Contributions
+## 5. Open JSON API, RSS & AI Index
 
+- **Live JSON API (MIT):** [`https://blankhz.fun/data/pricing-2026.json`](https://blankhz.fun/data/pricing-2026.json)
+- **RSS 2.0 Feed:** [`https://blankhz.fun/rss.xml`](https://blankhz.fun/rss.xml)
 - **LLM index:** [`https://blankhz.fun/llms.txt`](https://blankhz.fun/llms.txt)
-- Spotted a vendor pricing update or edge case in [`data/pricing-2026-summary.json`](./data/pricing-2026-summary.json)? Open an issue or PR with the official vendor pricing URL and we will re-audit both this repo and [blankhz.fun](https://blankhz.fun).
+
+Spotted a vendor pricing update or edge case? Open an issue or PR with the official vendor pricing URL and we will re-audit both this repo and [blankhz.fun](https://blankhz.fun).
 
 ---
 

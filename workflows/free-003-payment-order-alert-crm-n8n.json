@@ -1,0 +1,330 @@
+{
+  "name": "WorkflowBench FREE-003 — Payment Webhook Revenue Alert, AI Welcome Draft & CRM Sync",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WorkflowBench FREE-003 — Setup Guide (2 Minutes)\n\n1. **Add API key (native Bearer Auth):** Open `AI Draft Customer Welcome (JSON)` -> Authentication: `Generic Credential Type` -> `Bearer Auth` -> create credential with your raw API key (`sk-...`).\n2. **Swap safe webhooks:** Replace `https://replace-me.invalid/revenue-slack-webhook` and `https://replace-me.invalid/crm-order-webhook` with your Slack/Discord (`/slack`) and CRM/Sheets webhooks.\n3. **Activate & test with curl:**\n```bash\ncurl -X POST https://YOUR-N8N-HOST/webhook/payment-event \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"orderId\":\"ord_9012\",\"customerEmail\":\"alex@acme.io\",\"customerName\":\"Alex\",\"productName\":\"All-Access n8n Bundle\",\"amountCents\":4900,\"currency\":\"USD\",\"livemode\":true}'\n```\n\nTested on n8n v3.7.6 with `N8N_BLOCK_ENV_ACCESS_IN_NODE=true`. Free MIT license from blankhz.fun/templates.",
+        "height": 290,
+        "width": 660,
+        "color": 4
+      },
+      "id": "f3000003-0001-4000-8000-000000000000",
+      "name": "Setup Guide (FREE-003)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "payment-event",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "f3000003-0001-4000-8000-000000000001",
+      "name": "Payment Event Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        180,
+        340
+      ],
+      "webhookId": "wb-free-003-payment-event"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst payload = (raw && typeof raw.body === 'object' && raw.body !== null) ? raw.body : (raw || {});\n\nconst orderId = String(payload.orderId || payload.id || payload.checkout_id || 'ord_unknown').trim().slice(0, 80);\nconst eventType = String(payload.eventType || payload.type || 'checkout.completed').trim().slice(0, 60);\nconst customerEmail = String(payload.customerEmail || payload.email || payload.customer?.email || '').trim().toLowerCase().slice(0, 160);\nconst customerName = String(payload.customerName || payload.name || payload.customer?.name || 'there').trim().slice(0, 80);\nconst productName = String(payload.productName || payload.product?.name || 'Digital Product').trim().slice(0, 120);\nconst currency = String(payload.currency || 'USD').trim().toUpperCase().slice(0, 8);\n\nlet amountUsd = 0;\nif (typeof payload.amountCents === 'number') {\n  amountUsd = payload.amountCents / 100;\n} else if (typeof payload.amount_total === 'number') {\n  amountUsd = payload.amount_total / 100;\n} else if (typeof payload.amount === 'number') {\n  amountUsd = payload.amount;\n}\namountUsd = Math.round(amountUsd * 100) / 100;\n\nconst isTestMode = payload.livemode === false || payload.testMode === true;\nconst allowTest = payload.allowTest === true;\nconst emailDomain = customerEmail.includes('@') ? customerEmail.split('@')[1] : '';\nconst amountFormatted = `${currency === 'USD' ? '$' : ''}${amountUsd.toFixed(2)} ${currency}`;\n\nlet isBillablePaidOrder = true;\nlet skipReason = '';\nif (isTestMode && !allowTest) {\n  isBillablePaidOrder = false;\n  skipReason = 'Test-mode payment ignored (set allowTest=true to process)';\n} else if (amountUsd <= 0) {\n  isBillablePaidOrder = false;\n  skipReason = 'Zero or non-positive order amount skipped';\n} else if (!customerEmail.includes('@')) {\n  isBillablePaidOrder = false;\n  skipReason = 'Missing valid customerEmail';\n}\n\nreturn [\n  {\n    json: {\n      isBillablePaidOrder,\n      skipReason,\n      orderId,\n      eventType,\n      customerEmail,\n      customerName,\n      emailDomain,\n      productName,\n      currency,\n      amountUsd,\n      amountFormatted,\n      receivedAt: new Date().toISOString()\n    }\n  }\n];"
+      },
+      "id": "f3000003-0001-4000-8000-000000000002",
+      "name": "Normalize Order & Filter Test",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        430,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-paid-order",
+              "leftValue": "={{ $json.isBillablePaidOrder }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f3000003-0001-4000-8000-000000000003",
+      "name": "Paid Live Order?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        680,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'skipped', orderId: $json.orderId, reason: $json.skipReason }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "f3000003-0001-4000-8000-000000000004",
+      "name": "Respond Skipped (200)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        940,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: 'gpt-6.2-sol',\n  temperature: 0.3,\n  response_format: { type: 'json_object' },\n  messages: [\n    {\n      role: 'system',\n      content: 'You write concise, warm, plain-text SaaS onboarding welcome emails. Return ONLY valid JSON with keys: subject (<= 70 chars), emailBody (<= 110 words, plain text, no hype, thank buyer by name and invite them to reply if they need setup help), crmSegment (\"self-serve\" | \"team-b2b\" | \"agency\").'\n    },\n    {\n      role: 'user',\n      content: JSON.stringify({\n        customerName: $json.customerName,\n        emailDomain: $json.emailDomain,\n        productName: $json.productName,\n        amountFormatted: $json.amountFormatted\n      })\n    }\n  ]\n}) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "f3000003-0001-4000-8000-000000000005",
+      "name": "AI Draft Customer Welcome (JSON)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        240
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "const order = $('Normalize Order & Filter Test').first().json;\nconst rawContent = String($input.first().json.choices?.[0]?.message?.content || '{}').trim();\nconst cleaned = rawContent.replace(/^```json\\s*/i, '').replace(/^```\\s*/i, '').replace(/```$/i, '').trim();\n\nlet draft = {};\ntry {\n  draft = JSON.parse(cleaned);\n} catch {\n  draft = {\n    subject: `Welcome — getting started with ${order.productName}`,\n    emailBody: `Hi ${order.customerName}, thanks for purchasing ${order.productName}! Reply anytime if you need help importing or configuring your setup.`,\n    crmSegment: 'self-serve'\n  };\n}\n\nconst welcomeSubject = String(draft.subject || `Welcome — ${order.productName}`).slice(0, 100);\nconst welcomeBody = String(draft.emailBody || '').slice(0, 1200);\nconst segRaw = String(draft.crmSegment || 'self-serve');\nconst crmSegment = ['self-serve', 'team-b2b', 'agency'].includes(segRaw) ? segRaw : 'self-serve';\n\nconst slackText = [\n  `💰 *New Paid Order: ${order.amountFormatted}* — ${order.productName}`,\n  `*Customer:* ${order.customerName} (${order.customerEmail}) · Segment: \\`${crmSegment}\\``,\n  `*Order ID:* \\`${order.orderId}\\``,\n  `*Draft Welcome Subject:* ${welcomeSubject}`\n].join('\\n');\n\nreturn [\n  {\n    json: {\n      status: 'processed',\n      orderId: order.orderId,\n      customerEmail: order.customerEmail,\n      customerName: order.customerName,\n      productName: order.productName,\n      amountUsd: order.amountUsd,\n      amountFormatted: order.amountFormatted,\n      crmSegment,\n      welcomeSubject,\n      welcomeBody,\n      slackText,\n      receivedAt: order.receivedAt\n    }\n  }\n];"
+      },
+      "id": "f3000003-0001-4000-8000-000000000006",
+      "name": "Format Revenue Alert & CRM Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://replace-me.invalid/revenue-slack-webhook",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.slackText }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "f3000003-0001-4000-8000-000000000007",
+      "name": "Post Slack Revenue Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1460,
+        240
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://replace-me.invalid/crm-order-webhook",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify((() => { const r = $('Format Revenue Alert & CRM Record').first().json; return { orderId: r.orderId, customerEmail: r.customerEmail, customerName: r.customerName, productName: r.productName, amountUsd: r.amountUsd, crmSegment: r.crmSegment, welcomeSubject: r.welcomeSubject, welcomeBody: r.welcomeBody, receivedAt: r.receivedAt }; })()) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "f3000003-0001-4000-8000-000000000008",
+      "name": "Sync Order & Welcome Draft to CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1720,
+        240
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify((() => { const r = $('Format Revenue Alert & CRM Record').first().json; return { status: r.status, orderId: r.orderId, amountFormatted: r.amountFormatted, productName: r.productName, crmSegment: r.crmSegment, welcomeSubject: r.welcomeSubject }; })()) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "f3000003-0001-4000-8000-000000000009",
+      "name": "Respond Processed (200)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Payment Event Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Order & Filter Test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Order & Filter Test": {
+      "main": [
+        [
+          {
+            "node": "Paid Live Order?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paid Live Order?": {
+      "main": [
+        [
+          {
+            "node": "AI Draft Customer Welcome (JSON)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Skipped (200)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Draft Customer Welcome (JSON)": {
+      "main": [
+        [
+          {
+            "node": "Format Revenue Alert & CRM Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Revenue Alert & CRM Record": {
+      "main": [
+        [
+          {
+            "node": "Post Slack Revenue Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Slack Revenue Alert": {
+      "main": [
+        [
+          {
+            "node": "Sync Order & Welcome Draft to CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sync Order & Welcome Draft to CRM": {
+      "main": [
+        [
+          {
+            "node": "Respond Processed (200)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "WorkflowBench"
+    },
+    {
+      "name": "FREE-003"
+    }
+  ]
+}

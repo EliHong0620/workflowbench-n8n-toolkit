@@ -1,208 +1,18 @@
 {
-  "source": "https://blankhz.fun/calculator",
-  "auditedDate": "2026-12-29",
+  "schemaVersion": "2026.12",
+  "auditedDate": "2026-12-30",
   "license": "MIT",
-  "note": "Audited December 2026 public pricing across 8 automation platforms (10 cloud & self-hosted options). Official prices change; verify on vendor pricing pages before subscribing.",
-  "baselines": {
-    "2500_runs_x_6_steps_ai_annual": [
-      {
-        "slug": "latenode",
-        "name": "Latenode",
-        "monthlyUsd": 0,
-        "annualUsd": 0,
-        "recommendedTier": "Free (10K CPU sec)",
-        "estimatedUnits": 7250,
-        "unitLabel": "CPU seconds / mo"
-      },
-      {
-        "slug": "n8n-self-hosted",
-        "name": "n8n Self-Hosted",
-        "monthlyUsd": 6,
-        "annualUsd": 72,
-        "recommendedTier": "2 vCPU / 4 GB VPS",
-        "estimatedUnits": 2500,
-        "unitLabel": "Flat VPS cost"
-      },
-      {
-        "slug": "activepieces-self-hosted",
-        "name": "Activepieces Self-Hosted",
-        "monthlyUsd": 6,
-        "annualUsd": 72,
-        "recommendedTier": "2 vCPU / 4 GB VPS",
-        "estimatedUnits": 2500,
-        "unitLabel": "Flat VPS cost"
-      },
-      {
-        "slug": "activepieces-cloud",
-        "name": "Activepieces Cloud",
-        "monthlyUsd": 16,
-        "annualUsd": 192,
-        "recommendedTier": "Plus 10K",
-        "estimatedUnits": 5000,
-        "unitLabel": "Credits / mo"
-      },
-      {
-        "slug": "pabbly",
-        "name": "Pabbly Connect",
-        "monthlyUsd": 16,
-        "annualUsd": 192,
-        "recommendedTier": "Standard 10K",
-        "estimatedUnits": 10000,
-        "unitLabel": "Tasks / mo"
-      },
-      {
-        "slug": "n8n-cloud",
-        "name": "n8n Cloud",
-        "monthlyUsd": 20,
-        "annualUsd": 240,
-        "recommendedTier": "Starter 2.5K",
-        "estimatedUnits": 2500,
-        "unitLabel": "Executions / mo"
-      },
-      {
-        "slug": "make",
-        "name": "Make",
-        "monthlyUsd": 21,
-        "annualUsd": 252,
-        "recommendedTier": "Core 20K",
-        "estimatedUnits": 17500,
-        "unitLabel": "Credits (Ops) / mo"
-      },
-      {
-        "slug": "zapier",
-        "name": "Zapier",
-        "monthlyUsd": 129,
-        "annualUsd": 1548,
-        "recommendedTier": "Professional 10K",
-        "estimatedUnits": 10000,
-        "unitLabel": "Tasks / mo"
-      },
-      {
-        "slug": "gumloop",
-        "name": "Gumloop",
-        "monthlyUsd": 199.5,
-        "annualUsd": 2394,
-        "recommendedTier": "Standard Pro 20K (via docs) + overage",
-        "estimatedUnits": 52500,
-        "unitLabel": "Credits / mo"
-      },
-      {
-        "slug": "lindy",
-        "name": "Lindy AI",
-        "monthlyUsd": 399.98,
-        "annualUsd": 4799.76,
-        "recommendedTier": "Team 70K",
-        "estimatedUnits": 60000,
-        "unitLabel": "Credits / mo"
-      }
-    ],
-    "5000_runs_x_8_steps_ai_annual": [
-      {
-        "slug": "latenode",
-        "name": "Latenode",
-        "monthlyUsd": 0.96,
-        "annualUsd": 11.52,
-        "recommendedTier": "Pay-as-You-Go",
-        "estimatedUnits": 18000,
-        "unitLabel": "CPU seconds / mo"
-      },
-      {
-        "slug": "n8n-self-hosted",
-        "name": "n8n Self-Hosted",
-        "monthlyUsd": 6,
-        "annualUsd": 72,
-        "recommendedTier": "2 vCPU / 4 GB VPS",
-        "estimatedUnits": 5000,
-        "unitLabel": "Flat VPS cost"
-      },
-      {
-        "slug": "activepieces-self-hosted",
-        "name": "Activepieces Self-Hosted",
-        "monthlyUsd": 6,
-        "annualUsd": 72,
-        "recommendedTier": "2 vCPU / 4 GB VPS",
-        "estimatedUnits": 5000,
-        "unitLabel": "Flat VPS cost"
-      },
-      {
-        "slug": "activepieces-cloud",
-        "name": "Activepieces Cloud",
-        "monthlyUsd": 16,
-        "annualUsd": 192,
-        "recommendedTier": "Plus 10K",
-        "estimatedUnits": 10000,
-        "unitLabel": "Credits / mo"
-      },
-      {
-        "slug": "n8n-cloud",
-        "name": "n8n Cloud",
-        "monthlyUsd": 50,
-        "annualUsd": 600,
-        "recommendedTier": "Pro 10K",
-        "estimatedUnits": 5000,
-        "unitLabel": "Executions / mo"
-      },
-      {
-        "slug": "pabbly",
-        "name": "Pabbly Connect",
-        "monthlyUsd": 69,
-        "annualUsd": 828,
-        "recommendedTier": "Unlimited (Fair Use)",
-        "estimatedUnits": 30000,
-        "unitLabel": "Tasks / mo"
-      },
-      {
-        "slug": "make",
-        "name": "Make",
-        "monthlyUsd": 72,
-        "annualUsd": 864,
-        "recommendedTier": "Core 80K",
-        "estimatedUnits": 45000,
-        "unitLabel": "Credits (Ops) / mo"
-      },
-      {
-        "slug": "zapier",
-        "name": "Zapier",
-        "monthlyUsd": 289,
-        "annualUsd": 3468,
-        "recommendedTier": "Professional 50K",
-        "estimatedUnits": 30000,
-        "unitLabel": "Tasks / mo"
-      },
-      {
-        "slug": "gumloop",
-        "name": "Gumloop",
-        "monthlyUsd": 537,
-        "annualUsd": 6444,
-        "recommendedTier": "Standard Pro 20K (via docs) + overage",
-        "estimatedUnits": 120000,
-        "unitLabel": "Credits / mo"
-      },
-      {
-        "slug": "lindy",
-        "name": "Lindy AI",
-        "monthlyUsd": 999.95,
-        "annualUsd": 11999.4,
-        "recommendedTier": "Team 175K",
-        "estimatedUnits": 160000,
-        "unitLabel": "Credits / mo"
-      }
-    ]
-  },
+  "source": "https://blankhz.fun/calculator",
+  "repository": "https://github.com/EliHong0620/workflowbench-n8n-toolkit",
+  "note": "All platform monthly prices audited against official vendor pricing pages in December 2026. Excludes direct wholesale BYO LLM API token spend on Zapier, Make, n8n, Latenode, Activepieces, and Pabbly.",
   "platforms": [
     {
       "slug": "zapier",
       "name": "Zapier",
       "category": "Classic iPaaS",
-      "officialPricingUrl": "https://zapier.com/pricing",
-      "billingUnit": "task",
-      "billingUnitLabel": "Tasks / mo",
-      "billingRuleSummary": "Triggers, filters, and paths are free; every successful action step consumes 1 task.",
+      "billingUnit": "Tasks / mo",
       "selfHostable": false,
-      "openSource": false,
-      "freeTierSummary": "100 tasks/mo (2-step Zaps only)",
       "startingPaidAnnualUsd": 19.99,
-      "startingPaidMonthlyUsd": 29.99,
       "pricingVerifiedDate": "2026-12-28",
       "tiers": [
         {
@@ -326,15 +136,9 @@
       "slug": "make",
       "name": "Make",
       "category": "Visual Automation",
-      "officialPricingUrl": "https://www.make.com/en/pricing",
-      "billingUnit": "credit-op",
-      "billingUnitLabel": "Credits (Ops) / mo",
-      "billingRuleSummary": "Triggers and every executed module step each consume 1 credit (formerly operations).",
+      "billingUnit": "Credits (Ops) / mo",
       "selfHostable": false,
-      "openSource": false,
-      "freeTierSummary": "1,000 credits/mo, up to 2 active scenarios",
       "startingPaidAnnualUsd": 12,
-      "startingPaidMonthlyUsd": 16,
       "pricingVerifiedDate": "2026-12-28",
       "tiers": [
         {
@@ -392,15 +196,9 @@
       "slug": "n8n-cloud",
       "name": "n8n Cloud",
       "category": "Open-Source / Self-Host",
-      "officialPricingUrl": "https://n8n.io/pricing/",
-      "billingUnit": "execution",
-      "billingUnitLabel": "Executions / mo",
-      "billingRuleSummary": "1 full workflow run = 1 execution, whether it has 3 nodes or 50 nodes with loops.",
+      "billingUnit": "Executions / mo",
       "selfHostable": true,
-      "openSource": true,
-      "freeTierSummary": "14-day cloud trial (free unlimited Community Edition when self-hosted)",
       "startingPaidAnnualUsd": 20,
-      "startingPaidMonthlyUsd": 24,
       "pricingVerifiedDate": "2026-12-28",
       "tiers": [
         {
@@ -428,15 +226,9 @@
       "slug": "n8n-self-hosted",
       "name": "n8n Self-Hosted",
       "category": "Open-Source / Self-Host",
-      "officialPricingUrl": "https://docs.n8n.io/hosting/",
-      "billingUnit": "vps-flat",
-      "billingUnitLabel": "Flat VPS cost",
-      "billingRuleSummary": "Free Community Edition license; pay only flat VPS hosting ($6–$30/mo depending on throughput).",
+      "billingUnit": "Flat VPS cost",
       "selfHostable": true,
-      "openSource": true,
-      "freeTierSummary": "$0 software license (BYO VPS from ~$6/mo)",
       "startingPaidAnnualUsd": 6,
-      "startingPaidMonthlyUsd": 6,
       "pricingVerifiedDate": "2026-12-28",
       "tiers": [
         {
@@ -465,15 +257,9 @@
       "slug": "activepieces-cloud",
       "name": "Activepieces Cloud",
       "category": "Open-Source / Self-Host",
-      "officialPricingUrl": "https://www.activepieces.com/pricing",
-      "billingUnit": "credit-run",
-      "billingUnitLabel": "Credits / mo",
-      "billingRuleSummary": "1 credit per flow run (+1 credit per AI step even with BYO AI keys; hosted AI converts model spend to credits). Overage is $0.007/credit.",
+      "billingUnit": "Credits / mo",
       "selfHostable": true,
-      "openSource": true,
-      "freeTierSummary": "1,000 credits/mo, unlimited flows, up to 5 users (no card)",
       "startingPaidAnnualUsd": 16,
-      "startingPaidMonthlyUsd": 20,
       "pricingVerifiedDate": "2026-12-29",
       "tiers": [
         {
@@ -505,15 +291,9 @@
       "slug": "activepieces-self-hosted",
       "name": "Activepieces Self-Hosted",
       "category": "Open-Source / Self-Host",
-      "officialPricingUrl": "https://www.activepieces.com/docs/install/overview",
-      "billingUnit": "vps-flat",
-      "billingUnitLabel": "Flat VPS cost",
-      "billingRuleSummary": "MIT open-source core; pay only flat VPS compute ($6–$30/mo).",
+      "billingUnit": "Flat VPS cost",
       "selfHostable": true,
-      "openSource": true,
-      "freeTierSummary": "$0 MIT license (BYO VPS from ~$6/mo)",
       "startingPaidAnnualUsd": 6,
-      "startingPaidMonthlyUsd": 6,
       "pricingVerifiedDate": "2026-12-28",
       "tiers": [
         {
@@ -541,15 +321,9 @@
       "slug": "latenode",
       "name": "Latenode",
       "category": "Developer / Runtime",
-      "officialPricingUrl": "https://latenode.com/pricing-plans",
-      "billingUnit": "cpu-second",
-      "billingUnitLabel": "CPU seconds / mo",
-      "billingRuleSummary": "Unified PAYG ($0 base): first 10,000 CPU sec/mo free, then 8 marginal brackets from $0.12 down to $0.05 per 1,000 CPU sec. Unlimited active workflows ($2 card verification deposit).",
+      "billingUnit": "CPU seconds / mo",
       "selfHostable": false,
-      "openSource": false,
-      "freeTierSummary": "10,000 free CPU sec/mo, unlimited active workflows ($2 card check credited to balance)",
       "startingPaidAnnualUsd": 0,
-      "startingPaidMonthlyUsd": 0,
       "pricingVerifiedDate": "2026-12-29",
       "tiers": [
         {
@@ -600,15 +374,9 @@
       "slug": "pabbly",
       "name": "Pabbly Connect",
       "category": "Classic iPaaS",
-      "officialPricingUrl": "https://www.pabbly.com/connect/",
-      "billingUnit": "task",
-      "billingUnitLabel": "Tasks / mo",
-      "billingRuleSummary": "Triggers, filters, routers, and formatters consume 0 tasks; only external action steps count.",
+      "billingUnit": "Tasks / mo",
       "selfHostable": false,
-      "openSource": false,
-      "freeTierSummary": "100 tasks/mo, unlimited workflows (2-step workflows only)",
       "startingPaidAnnualUsd": 16,
-      "startingPaidMonthlyUsd": 19,
       "pricingVerifiedDate": "2026-12-29",
       "tiers": [
         {
@@ -638,15 +406,9 @@
       "slug": "gumloop",
       "name": "Gumloop",
       "category": "AI-Native Agent",
-      "officialPricingUrl": "https://www.gumloop.com/pricing",
-      "billingUnit": "ai-credit",
-      "billingUnitLabel": "Credits / mo",
-      "billingRuleSummary": "Official docs list Standard Pro at $37/mo (20,000 credits, opt-in $0.005/credit overage up to 1M cap, +8% orchestration fee & ~5 credits/min compute). Public /pricing currently shows Enterprise (custom) only.",
+      "billingUnit": "Credits / mo",
       "selfHostable": false,
-      "openSource": false,
-      "freeTierSummary": "14-day card-required trial (Standard Pro via docs; gumloop.com/pricing shows Enterprise only)",
       "startingPaidAnnualUsd": 37,
-      "startingPaidMonthlyUsd": 37,
       "pricingVerifiedDate": "2026-12-29",
       "tiers": [
         {
@@ -663,15 +425,9 @@
       "slug": "lindy",
       "name": "Lindy AI",
       "category": "AI-Native Agent",
-      "officialPricingUrl": "https://www.lindy.ai/pricing",
-      "billingUnit": "ai-credit",
-      "billingUnitLabel": "Credits / mo",
-      "billingRuleSummary": "Monthly-only per active user from $49.99/mo (5,000 pooled credits) across 14 tiers up to 1.75M credits. Pauses at limit; manual $10/1K top-up. Everyday asks use 2–250 credits.",
+      "billingUnit": "Credits / mo",
       "selfHostable": false,
-      "openSource": false,
-      "freeTierSummary": "$50 in free trial credits (7 days; paid billing starts after trial unless canceled)",
       "startingPaidAnnualUsd": 49.99,
-      "startingPaidMonthlyUsd": 49.99,
       "pricingVerifiedDate": "2026-12-29",
       "tiers": [
         {
@@ -785,6 +541,688 @@
           "includedUnits": 1750000,
           "overagePerUnitUsd": 0.01,
           "notes": "Pauses at limit; manual $10/1K top-up"
+        }
+      ]
+    }
+  ],
+  "benchmarkScenarios": [
+    {
+      "id": "indie_1k_5steps_ai",
+      "monthlyRuns": 1000,
+      "stepsPerWorkflow": 5,
+      "includesAiSteps": true,
+      "annualBilling": [
+        {
+          "slug": "latenode",
+          "name": "Latenode",
+          "billingUnit": "CPU seconds / mo",
+          "tier": "Free (10K CPU sec)",
+          "monthlyUsd": 0,
+          "annualUsd": 0,
+          "estimatedUnits": 2550,
+          "unitLabel": "CPU seconds / mo"
+        },
+        {
+          "slug": "n8n-self-hosted",
+          "name": "n8n Self-Hosted",
+          "billingUnit": "Flat VPS cost",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6,
+          "annualUsd": 72,
+          "estimatedUnits": 1000,
+          "unitLabel": "Flat VPS cost"
+        },
+        {
+          "slug": "activepieces-self-hosted",
+          "name": "Activepieces Self-Hosted",
+          "billingUnit": "Flat VPS cost",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6,
+          "annualUsd": 72,
+          "estimatedUnits": 1000,
+          "unitLabel": "Flat VPS cost"
+        },
+        {
+          "slug": "make",
+          "name": "Make",
+          "billingUnit": "Credits (Ops) / mo",
+          "tier": "Core 10K",
+          "monthlyUsd": 12,
+          "annualUsd": 144,
+          "estimatedUnits": 6000,
+          "unitLabel": "Credits (Ops) / mo"
+        },
+        {
+          "slug": "activepieces-cloud",
+          "name": "Activepieces Cloud",
+          "billingUnit": "Credits / mo",
+          "tier": "Plus 10K",
+          "monthlyUsd": 16,
+          "annualUsd": 192,
+          "estimatedUnits": 2000,
+          "unitLabel": "Credits / mo"
+        },
+        {
+          "slug": "pabbly",
+          "name": "Pabbly Connect",
+          "billingUnit": "Tasks / mo",
+          "tier": "Standard 10K",
+          "monthlyUsd": 16,
+          "annualUsd": 192,
+          "estimatedUnits": 3000,
+          "unitLabel": "Tasks / mo"
+        },
+        {
+          "slug": "n8n-cloud",
+          "name": "n8n Cloud",
+          "billingUnit": "Executions / mo",
+          "tier": "Starter 2.5K",
+          "monthlyUsd": 20,
+          "annualUsd": 240,
+          "estimatedUnits": 1000,
+          "unitLabel": "Executions / mo"
+        },
+        {
+          "slug": "gumloop",
+          "name": "Gumloop",
+          "billingUnit": "Credits / mo",
+          "tier": "Standard Pro 20K (via docs)",
+          "monthlyUsd": 37,
+          "annualUsd": 444,
+          "estimatedUnits": 20000,
+          "unitLabel": "Credits / mo"
+        },
+        {
+          "slug": "zapier",
+          "name": "Zapier",
+          "billingUnit": "Tasks / mo",
+          "tier": "Professional 5K",
+          "monthlyUsd": 89,
+          "annualUsd": 1068,
+          "estimatedUnits": 3000,
+          "unitLabel": "Tasks / mo"
+        },
+        {
+          "slug": "lindy",
+          "name": "Lindy AI",
+          "billingUnit": "Credits / mo",
+          "tier": "Team 15K + overage",
+          "monthlyUsd": 149.99,
+          "annualUsd": 1799.88,
+          "estimatedUnits": 20000,
+          "unitLabel": "Credits / mo"
+        }
+      ],
+      "monthlyBilling": [
+        {
+          "slug": "latenode",
+          "name": "Latenode",
+          "tier": "Free (10K CPU sec)",
+          "monthlyUsd": 0
+        },
+        {
+          "slug": "n8n-self-hosted",
+          "name": "n8n Self-Hosted",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6
+        },
+        {
+          "slug": "activepieces-self-hosted",
+          "name": "Activepieces Self-Hosted",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6
+        },
+        {
+          "slug": "make",
+          "name": "Make",
+          "tier": "Core 10K",
+          "monthlyUsd": 16
+        },
+        {
+          "slug": "pabbly",
+          "name": "Pabbly Connect",
+          "tier": "Standard 10K",
+          "monthlyUsd": 19
+        },
+        {
+          "slug": "activepieces-cloud",
+          "name": "Activepieces Cloud",
+          "tier": "Plus 10K",
+          "monthlyUsd": 20
+        },
+        {
+          "slug": "n8n-cloud",
+          "name": "n8n Cloud",
+          "tier": "Starter 2.5K",
+          "monthlyUsd": 24
+        },
+        {
+          "slug": "gumloop",
+          "name": "Gumloop",
+          "tier": "Standard Pro 20K (via docs)",
+          "monthlyUsd": 37
+        },
+        {
+          "slug": "zapier",
+          "name": "Zapier",
+          "tier": "Professional 5K",
+          "monthlyUsd": 133.5
+        },
+        {
+          "slug": "lindy",
+          "name": "Lindy AI",
+          "tier": "Team 15K + overage",
+          "monthlyUsd": 149.99
+        }
+      ]
+    },
+    {
+      "id": "smb_2500_6steps_ai",
+      "monthlyRuns": 2500,
+      "stepsPerWorkflow": 6,
+      "includesAiSteps": true,
+      "annualBilling": [
+        {
+          "slug": "latenode",
+          "name": "Latenode",
+          "billingUnit": "CPU seconds / mo",
+          "tier": "Free (10K CPU sec)",
+          "monthlyUsd": 0,
+          "annualUsd": 0,
+          "estimatedUnits": 7250,
+          "unitLabel": "CPU seconds / mo"
+        },
+        {
+          "slug": "n8n-self-hosted",
+          "name": "n8n Self-Hosted",
+          "billingUnit": "Flat VPS cost",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6,
+          "annualUsd": 72,
+          "estimatedUnits": 2500,
+          "unitLabel": "Flat VPS cost"
+        },
+        {
+          "slug": "activepieces-self-hosted",
+          "name": "Activepieces Self-Hosted",
+          "billingUnit": "Flat VPS cost",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6,
+          "annualUsd": 72,
+          "estimatedUnits": 2500,
+          "unitLabel": "Flat VPS cost"
+        },
+        {
+          "slug": "activepieces-cloud",
+          "name": "Activepieces Cloud",
+          "billingUnit": "Credits / mo",
+          "tier": "Plus 10K",
+          "monthlyUsd": 16,
+          "annualUsd": 192,
+          "estimatedUnits": 5000,
+          "unitLabel": "Credits / mo"
+        },
+        {
+          "slug": "pabbly",
+          "name": "Pabbly Connect",
+          "billingUnit": "Tasks / mo",
+          "tier": "Standard 10K",
+          "monthlyUsd": 16,
+          "annualUsd": 192,
+          "estimatedUnits": 10000,
+          "unitLabel": "Tasks / mo"
+        },
+        {
+          "slug": "n8n-cloud",
+          "name": "n8n Cloud",
+          "billingUnit": "Executions / mo",
+          "tier": "Starter 2.5K",
+          "monthlyUsd": 20,
+          "annualUsd": 240,
+          "estimatedUnits": 2500,
+          "unitLabel": "Executions / mo"
+        },
+        {
+          "slug": "make",
+          "name": "Make",
+          "billingUnit": "Credits (Ops) / mo",
+          "tier": "Core 20K",
+          "monthlyUsd": 21,
+          "annualUsd": 252,
+          "estimatedUnits": 17500,
+          "unitLabel": "Credits (Ops) / mo"
+        },
+        {
+          "slug": "zapier",
+          "name": "Zapier",
+          "billingUnit": "Tasks / mo",
+          "tier": "Professional 10K",
+          "monthlyUsd": 129,
+          "annualUsd": 1548,
+          "estimatedUnits": 10000,
+          "unitLabel": "Tasks / mo"
+        },
+        {
+          "slug": "gumloop",
+          "name": "Gumloop",
+          "billingUnit": "Credits / mo",
+          "tier": "Standard Pro 20K (via docs) + overage",
+          "monthlyUsd": 199.5,
+          "annualUsd": 2394,
+          "estimatedUnits": 52500,
+          "unitLabel": "Credits / mo"
+        },
+        {
+          "slug": "lindy",
+          "name": "Lindy AI",
+          "billingUnit": "Credits / mo",
+          "tier": "Team 70K",
+          "monthlyUsd": 399.98,
+          "annualUsd": 4799.76,
+          "estimatedUnits": 60000,
+          "unitLabel": "Credits / mo"
+        }
+      ],
+      "monthlyBilling": [
+        {
+          "slug": "latenode",
+          "name": "Latenode",
+          "tier": "Free (10K CPU sec)",
+          "monthlyUsd": 0
+        },
+        {
+          "slug": "n8n-self-hosted",
+          "name": "n8n Self-Hosted",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6
+        },
+        {
+          "slug": "activepieces-self-hosted",
+          "name": "Activepieces Self-Hosted",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6
+        },
+        {
+          "slug": "pabbly",
+          "name": "Pabbly Connect",
+          "tier": "Standard 10K",
+          "monthlyUsd": 19
+        },
+        {
+          "slug": "activepieces-cloud",
+          "name": "Activepieces Cloud",
+          "tier": "Plus 10K",
+          "monthlyUsd": 20
+        },
+        {
+          "slug": "n8n-cloud",
+          "name": "n8n Cloud",
+          "tier": "Starter 2.5K",
+          "monthlyUsd": 24
+        },
+        {
+          "slug": "make",
+          "name": "Make",
+          "tier": "Core 20K",
+          "monthlyUsd": 28
+        },
+        {
+          "slug": "zapier",
+          "name": "Zapier",
+          "tier": "Professional 10K",
+          "monthlyUsd": 193.5
+        },
+        {
+          "slug": "gumloop",
+          "name": "Gumloop",
+          "tier": "Standard Pro 20K (via docs) + overage",
+          "monthlyUsd": 199.5
+        },
+        {
+          "slug": "lindy",
+          "name": "Lindy AI",
+          "tier": "Team 70K",
+          "monthlyUsd": 399.98
+        }
+      ]
+    },
+    {
+      "id": "growth_5k_8steps_ai",
+      "monthlyRuns": 5000,
+      "stepsPerWorkflow": 8,
+      "includesAiSteps": true,
+      "annualBilling": [
+        {
+          "slug": "latenode",
+          "name": "Latenode",
+          "billingUnit": "CPU seconds / mo",
+          "tier": "Pay-as-You-Go",
+          "monthlyUsd": 0.96,
+          "annualUsd": 11.52,
+          "estimatedUnits": 18000,
+          "unitLabel": "CPU seconds / mo"
+        },
+        {
+          "slug": "n8n-self-hosted",
+          "name": "n8n Self-Hosted",
+          "billingUnit": "Flat VPS cost",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6,
+          "annualUsd": 72,
+          "estimatedUnits": 5000,
+          "unitLabel": "Flat VPS cost"
+        },
+        {
+          "slug": "activepieces-self-hosted",
+          "name": "Activepieces Self-Hosted",
+          "billingUnit": "Flat VPS cost",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6,
+          "annualUsd": 72,
+          "estimatedUnits": 5000,
+          "unitLabel": "Flat VPS cost"
+        },
+        {
+          "slug": "activepieces-cloud",
+          "name": "Activepieces Cloud",
+          "billingUnit": "Credits / mo",
+          "tier": "Plus 10K",
+          "monthlyUsd": 16,
+          "annualUsd": 192,
+          "estimatedUnits": 10000,
+          "unitLabel": "Credits / mo"
+        },
+        {
+          "slug": "n8n-cloud",
+          "name": "n8n Cloud",
+          "billingUnit": "Executions / mo",
+          "tier": "Pro 10K",
+          "monthlyUsd": 50,
+          "annualUsd": 600,
+          "estimatedUnits": 5000,
+          "unitLabel": "Executions / mo"
+        },
+        {
+          "slug": "pabbly",
+          "name": "Pabbly Connect",
+          "billingUnit": "Tasks / mo",
+          "tier": "Unlimited (Fair Use)",
+          "monthlyUsd": 69,
+          "annualUsd": 828,
+          "estimatedUnits": 30000,
+          "unitLabel": "Tasks / mo"
+        },
+        {
+          "slug": "make",
+          "name": "Make",
+          "billingUnit": "Credits (Ops) / mo",
+          "tier": "Core 80K",
+          "monthlyUsd": 72,
+          "annualUsd": 864,
+          "estimatedUnits": 45000,
+          "unitLabel": "Credits (Ops) / mo"
+        },
+        {
+          "slug": "zapier",
+          "name": "Zapier",
+          "billingUnit": "Tasks / mo",
+          "tier": "Professional 50K",
+          "monthlyUsd": 289,
+          "annualUsd": 3468,
+          "estimatedUnits": 30000,
+          "unitLabel": "Tasks / mo"
+        },
+        {
+          "slug": "gumloop",
+          "name": "Gumloop",
+          "billingUnit": "Credits / mo",
+          "tier": "Standard Pro 20K (via docs) + overage",
+          "monthlyUsd": 537,
+          "annualUsd": 6444,
+          "estimatedUnits": 120000,
+          "unitLabel": "Credits / mo"
+        },
+        {
+          "slug": "lindy",
+          "name": "Lindy AI",
+          "billingUnit": "Credits / mo",
+          "tier": "Team 175K",
+          "monthlyUsd": 999.95,
+          "annualUsd": 11999.4,
+          "estimatedUnits": 160000,
+          "unitLabel": "Credits / mo"
+        }
+      ],
+      "monthlyBilling": [
+        {
+          "slug": "latenode",
+          "name": "Latenode",
+          "tier": "Pay-as-You-Go",
+          "monthlyUsd": 0.96
+        },
+        {
+          "slug": "n8n-self-hosted",
+          "name": "n8n Self-Hosted",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6
+        },
+        {
+          "slug": "activepieces-self-hosted",
+          "name": "Activepieces Self-Hosted",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6
+        },
+        {
+          "slug": "activepieces-cloud",
+          "name": "Activepieces Cloud",
+          "tier": "Plus 10K",
+          "monthlyUsd": 20
+        },
+        {
+          "slug": "n8n-cloud",
+          "name": "n8n Cloud",
+          "tier": "Pro 10K",
+          "monthlyUsd": 60
+        },
+        {
+          "slug": "pabbly",
+          "name": "Pabbly Connect",
+          "tier": "Unlimited (Fair Use)",
+          "monthlyUsd": 79
+        },
+        {
+          "slug": "make",
+          "name": "Make",
+          "tier": "Core 80K",
+          "monthlyUsd": 97
+        },
+        {
+          "slug": "zapier",
+          "name": "Zapier",
+          "tier": "Professional 50K",
+          "monthlyUsd": 433.5
+        },
+        {
+          "slug": "gumloop",
+          "name": "Gumloop",
+          "tier": "Standard Pro 20K (via docs) + overage",
+          "monthlyUsd": 537
+        },
+        {
+          "slug": "lindy",
+          "name": "Lindy AI",
+          "tier": "Team 175K",
+          "monthlyUsd": 999.95
+        }
+      ]
+    },
+    {
+      "id": "scale_25k_12steps_ai",
+      "monthlyRuns": 25000,
+      "stepsPerWorkflow": 12,
+      "includesAiSteps": true,
+      "annualBilling": [
+        {
+          "slug": "n8n-self-hosted",
+          "name": "n8n Self-Hosted",
+          "billingUnit": "Flat VPS cost",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6,
+          "annualUsd": 72,
+          "estimatedUnits": 25000,
+          "unitLabel": "Flat VPS cost"
+        },
+        {
+          "slug": "activepieces-self-hosted",
+          "name": "Activepieces Self-Hosted",
+          "billingUnit": "Flat VPS cost",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6,
+          "annualUsd": 72,
+          "estimatedUnits": 25000,
+          "unitLabel": "Flat VPS cost"
+        },
+        {
+          "slug": "latenode",
+          "name": "Latenode",
+          "billingUnit": "CPU seconds / mo",
+          "tier": "Pay-as-You-Go",
+          "monthlyUsd": 13.55,
+          "annualUsd": 162.6,
+          "estimatedUnits": 125000,
+          "unitLabel": "CPU seconds / mo"
+        },
+        {
+          "slug": "pabbly",
+          "name": "Pabbly Connect",
+          "billingUnit": "Tasks / mo",
+          "tier": "Unlimited (Fair Use)",
+          "monthlyUsd": 69,
+          "annualUsd": 828,
+          "estimatedUnits": 225000,
+          "unitLabel": "Tasks / mo"
+        },
+        {
+          "slug": "n8n-cloud",
+          "name": "n8n Cloud",
+          "billingUnit": "Executions / mo",
+          "tier": "Pro 50K",
+          "monthlyUsd": 145,
+          "annualUsd": 1740,
+          "estimatedUnits": 25000,
+          "unitLabel": "Executions / mo"
+        },
+        {
+          "slug": "activepieces-cloud",
+          "name": "Activepieces Cloud",
+          "billingUnit": "Credits / mo",
+          "tier": "Team 50K",
+          "monthlyUsd": 166,
+          "annualUsd": 1992,
+          "estimatedUnits": 50000,
+          "unitLabel": "Credits / mo"
+        },
+        {
+          "slug": "make",
+          "name": "Make",
+          "billingUnit": "Credits (Ops) / mo",
+          "tier": "Pro 500K",
+          "monthlyUsd": 533,
+          "annualUsd": 6396,
+          "estimatedUnits": 325000,
+          "unitLabel": "Credits (Ops) / mo"
+        },
+        {
+          "slug": "zapier",
+          "name": "Zapier",
+          "billingUnit": "Tasks / mo",
+          "tier": "Professional 300K",
+          "monthlyUsd": 1069,
+          "annualUsd": 12828,
+          "estimatedUnits": 225000,
+          "unitLabel": "Tasks / mo"
+        },
+        {
+          "slug": "gumloop",
+          "name": "Gumloop",
+          "billingUnit": "Credits / mo",
+          "tier": "Standard Pro 20K (via docs) + overage",
+          "monthlyUsd": 3687,
+          "annualUsd": 44244,
+          "estimatedUnits": 750000,
+          "unitLabel": "Credits / mo"
+        },
+        {
+          "slug": "lindy",
+          "name": "Lindy AI",
+          "billingUnit": "Credits / mo",
+          "tier": "Team 700K + overage",
+          "monthlyUsd": 8999.8,
+          "annualUsd": 107997.6,
+          "estimatedUnits": 1200000,
+          "unitLabel": "Credits / mo"
+        }
+      ],
+      "monthlyBilling": [
+        {
+          "slug": "n8n-self-hosted",
+          "name": "n8n Self-Hosted",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6
+        },
+        {
+          "slug": "activepieces-self-hosted",
+          "name": "Activepieces Self-Hosted",
+          "tier": "2 vCPU / 4 GB VPS",
+          "monthlyUsd": 6
+        },
+        {
+          "slug": "latenode",
+          "name": "Latenode",
+          "tier": "Pay-as-You-Go",
+          "monthlyUsd": 13.55
+        },
+        {
+          "slug": "pabbly",
+          "name": "Pabbly Connect",
+          "tier": "Unlimited (Fair Use)",
+          "monthlyUsd": 79
+        },
+        {
+          "slug": "n8n-cloud",
+          "name": "n8n Cloud",
+          "tier": "Pro 50K",
+          "monthlyUsd": 174
+        },
+        {
+          "slug": "activepieces-cloud",
+          "name": "Activepieces Cloud",
+          "tier": "Team 50K",
+          "monthlyUsd": 200
+        },
+        {
+          "slug": "make",
+          "name": "Make",
+          "tier": "Pro 500K",
+          "monthlyUsd": 724
+        },
+        {
+          "slug": "zapier",
+          "name": "Zapier",
+          "tier": "Professional 300K",
+          "monthlyUsd": 1599
+        },
+        {
+          "slug": "gumloop",
+          "name": "Gumloop",
+          "tier": "Standard Pro 20K (via docs) + overage",
+          "monthlyUsd": 3687
+        },
+        {
+          "slug": "lindy",
+          "name": "Lindy AI",
+          "tier": "Team 700K + overage",
+          "monthlyUsd": 8999.8
         }
       ]
     }
