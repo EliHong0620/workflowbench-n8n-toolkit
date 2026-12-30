@@ -1,6 +1,7 @@
 # WorkflowBench — 2026 Automation Pricing Benchmarks & Tested n8n Workflow
 
 [![Interactive Calculator](https://img.shields.io/badge/Live_Calculator-blankhz.fun%2Fcalculator-4f46e5?style=flat-square)](https://blankhz.fun/calculator)
+[![Practical Guides](https://img.shields.io/badge/2026_Guides-blankhz.fun%2Fguides-0ea5e9?style=flat-square)](https://blankhz.fun/guides)
 [![n8n Tested](https://img.shields.io/badge/Tested_on-n8n_v3.7.6-10b981?style=flat-square)](https://blankhz.fun/templates/ai-competitor-digest-n8n)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=flat-square)](./LICENSE)
 
@@ -10,9 +11,9 @@ Comparing workflow automation bills in 2026 is messy because every vendor bills 
 
 This repository publishes:
 1. **Machine-readable December 2026 pricing data** across 8 platforms (10 cloud & self-hosted setups) in [`data/pricing-2026-summary.json`](./data/pricing-2026-summary.json).
-2. **A free, import-ready 8-node n8n v3.7.6 workflow** ([`workflows/free-001-ai-competitor-digest-n8n.json`](./workflows/free-001-ai-competitor-digest-n8n.json)) that uses native Bearer Auth and works with `N8N_BLOCK_ENV_ACCESS_IN_NODE=true` (n8n 2.0+ default).
+2. **A free, import-ready 8-node n8n v3.7.6 workflow** ([`workflows/free-001-ai-competitor-digest-n8n.json`](./workflows/free-001-ai-competitor-digest-n8n.json)) that uses native Bearer Auth and works out of the box with `N8N_BLOCK_ENV_ACCESS_IN_NODE=true` (n8n 2.0+ default).
 
-👉 **Interactive calculator (no login required):** [https://blankhz.fun/calculator](https://blankhz.fun/calculator)
+👉 **Interactive calculator (no login, 1-click Save PNG chart & Copy Markdown Table):** [https://blankhz.fun/calculator](https://blankhz.fun/calculator)
 
 ---
 
@@ -33,7 +34,7 @@ All figures below match our audited December 2026 pricing dataset and live [Work
 | **Gumloop** | Credits | **$199.50/mo** *(Pro + overage)* | **$537/mo** *(Pro + overage)* | [Gumloop Pricing](https://blankhz.fun/pricing/gumloop) |
 | **Lindy AI** | Agent Credits | **$399.98/mo** *(Team 70K)* | **$999.95/mo** *(Team 175K)* | [Lindy Pricing](https://blankhz.fun/pricing/lindy) |
 
-### Popular Head-to-Head Guides
+### Popular Head-to-Head Comparisons
 - [Zapier vs Make (2026)](https://blankhz.fun/compare/zapier-vs-make)
 - [Zapier vs n8n (2026)](https://blankhz.fun/compare/zapier-vs-n8n)
 - [n8n Cloud vs Self-Hosted (2026)](https://blankhz.fun/compare/n8n-cloud-vs-self-hosted)
@@ -42,7 +43,18 @@ All figures below match our audited December 2026 pricing dataset and live [Work
 
 ---
 
-## 2. Free Tested n8n Workflow (`FREE-001` — 8 Nodes)
+## 2. Practical 2026 Migration & Troubleshooting Guides
+
+All step-by-step guides on [blankhz.fun/guides](https://blankhz.fun/guides) are free, ad-free, and backed by verified configs:
+
+- **[How to Fix n8n 2.0+ / 3.x `$env` Access Blocked Errors](https://blankhz.fun/guides/fix-n8n-env-access-blocked)** — Why `N8N_BLOCK_ENV_ACCESS_IN_NODE=true` breaks legacy templates and the 60-second native Bearer Auth fix.
+- **[How to Migrate From Zapier to n8n in 2026](https://blankhz.fun/guides/migrate-zapier-to-n8n)** — Exact break-even cost math (Tasks vs Executions vs flat VPS) plus a 4-step migration checklist.
+- **[Self-Hosting n8n on a ~$6 Docker VPS](https://blankhz.fun/guides/self-host-n8n-docker-vps)** — Production `docker-compose.yml` baseline with Caddy automatic HTTPS, persistent encryption keys, and backups.
+- **[Make Operations to Credits in 2026](https://blankhz.fun/guides/make-operations-to-credits-2026)** — How Make’s new Credits system counts standard modules vs built-in AI tools and how to avoid surprise overages.
+
+---
+
+## 3. Free Tested n8n Workflow (`FREE-001` — 8 Nodes)
 
 **File:** [`workflows/free-001-ai-competitor-digest-n8n.json`](./workflows/free-001-ai-competitor-digest-n8n.json)
 
@@ -66,21 +78,22 @@ Monitors competitor RSS feeds / changelogs every weekday, strips HTML, deduplica
 
 ---
 
-## 3. More Tested n8n Workflows
+## 4. More Tested n8n v3.7.6 Blueprints
 
-If you want ready-to-import, multi-stage n8n v3.7.6 workflows (each with an in-canvas Setup Guide, sample `curl` test command, Bearer Auth, and zero `$env` reliance), see the full catalog at [https://blankhz.fun/templates](https://blankhz.fun/templates):
+If you want production-ready, multi-stage n8n v3.7.6 workflows — each with an in-canvas Setup Guide, verified Webhook Input/Output JSON contracts, sample `curl` test commands, native Bearer Auth, and zero `$env` reliance — browse [blankhz.fun/templates](https://blankhz.fun/templates) or our [Creem Storefront](https://www.creem.io/stores/workflowbench):
 
-- **FREE-001 (Free, 8 nodes):** AI Competitor & RSS Daily Digest *(included in this repo)*
+- **FREE-001 (Free, 8 nodes):** [AI Competitor & RSS Daily Digest](https://blankhz.fun/templates/ai-competitor-digest-n8n) *(included in this repo)*
 - **PRO-001 ($19, 14 nodes):** [AI SEO Research, Brief & Draft Pipeline](https://blankhz.fun/templates/ai-seo-brief-draft-pipeline-n8n)
 - **PRO-002 ($15, 11 nodes):** [B2B Lead Enrichment & Personalized Cold Outreach Engine](https://blankhz.fun/templates/lead-enrichment-cold-outreach-n8n)
 - **PRO-003 ($29, 12 nodes):** [AI Customer Support Triage, KB Draft & Escalation Router](https://blankhz.fun/templates/ai-support-triage-escalation-n8n)
-- **All-Access Bundle ($49, 37 nodes):** All 3 Pro workflows together
+- **All-Access Bundle ($49, 37 nodes — Save $14):** [All 3 Pro workflows together](https://www.creem.io/stores/workflowbench)
 
 ---
 
-## 4. Contributing & Corrections
+## 5. Machine-Readable AI Context & Contributions
 
-Spotted a vendor pricing change or edge case in [`data/pricing-2026-summary.json`](./data/pricing-2026-summary.json)? Open an issue or pull request with the official vendor pricing URL and we will re-audit and update both this repo and [blankhz.fun](https://blankhz.fun).
+- **LLM index:** [`https://blankhz.fun/llms.txt`](https://blankhz.fun/llms.txt)
+- **Spotted a vendor pricing change or edge case** in [`data/pricing-2026-summary.json`](./data/pricing-2026-summary.json)? Open an issue or pull request with the official vendor pricing URL and we will re-audit and update both this repo and [blankhz.fun](https://blankhz.fun).
 
 ---
 
