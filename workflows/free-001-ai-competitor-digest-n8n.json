@@ -1,0 +1,290 @@
+{
+  "name": "WorkflowBench FREE-001 — AI Competitor & RSS Daily Digest",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "a1000001-0001-4000-8000-000000000001",
+      "name": "Weekday 8AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "feeds-list",
+              "name": "feeds",
+              "value": "={{ [\n  { name: 'n8n Blog', url: 'https://blog.n8n.io/rss/' },\n  { name: 'Zapier Updates', url: 'https://zapier.com/blog/feeds/latest/' }\n] }}",
+              "type": "array"
+            },
+            {
+              "id": "lookback-hours",
+              "name": "lookbackHours",
+              "value": 24,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1000001-0001-4000-8000-000000000002",
+      "name": "Configure Competitor Feeds",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "feeds",
+        "options": {}
+      },
+      "id": "a1000001-0001-4000-8000-000000000003",
+      "name": "Split Feed List",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}"
+      },
+      "id": "a1000001-0001-4000-8000-000000000004",
+      "name": "Fetch RSS Entries",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const lookbackHours = $('Configure Competitor Feeds').first().json.lookbackHours || 24;\nconst cutoffMs = Date.now() - lookbackHours * 60 * 60 * 1000;\nconst seen = new Set();\nconst recentItems = [];\n\nfor (const item of $input.all()) {\n  const d = item.json;\n  if (!d || !d.title) continue;\n  const link = String(d.link || d.guid || d.title).trim();\n  if (seen.has(link)) continue;\n  seen.add(link);\n\n  const pubMs = Date.parse(d.isoDate || d.pubDate || '');\n  if (!Number.isNaN(pubMs) && pubMs < cutoffMs) continue;\n\n  const rawSnippet = String(d.contentSnippet || d.content || d.summary || '');\n  const cleanSnippet = rawSnippet.replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 400);\n\n  recentItems.push({\n    title: String(d.title).trim(),\n    link,\n    publishedAt: d.isoDate || d.pubDate || new Date().toISOString(),\n    snippet: cleanSnippet,\n  });\n}\n\nconst capped = recentItems.slice(0, 15);\nreturn [\n  {\n    json: {\n      hasUpdates: capped.length > 0,\n      itemCount: capped.length,\n      digestInput: capped\n        .map((x, i) => `${i + 1}. ${x.title}\\nURL: ${x.link}\\nSummary: ${x.snippet}`)\n        .join('\\n\\n'),\n    },\n  },\n];"
+      },
+      "id": "a1000001-0001-4000-8000-000000000005",
+      "name": "Deduplicate & Filter Recent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-has-updates",
+              "leftValue": "={{ $json.hasUpdates }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000001-0001-4000-8000-000000000006",
+      "name": "Has New Articles?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: 'gpt-6.2-sol',\n  messages: [\n    {\n      role: 'system',\n      content: 'You are a sharp competitive intelligence analyst. Summarize the provided competitor updates into concise bullet points grouped by: (1) Pricing/Packaging Shifts, (2) New Product/AI Launches, (3) Notable Content. Include source URLs. Max 250 words.'\n    },\n    {\n      role: 'user',\n      content: $json.digestInput\n    }\n  ]\n}) }}",
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth"
+      },
+      "id": "a1000001-0001-4000-8000-000000000007",
+      "name": "Summarize with OpenAI API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1560,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://replace-me.invalid/digest-webhook",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  text: '*Daily Competitor Intelligence Digest* (' + $('Deduplicate & Filter Recent').first().json.itemCount + ' updates)\\n\\n' + ($json.choices?.[0]?.message?.content || 'No summary returned.')\n}) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a1000001-0001-4000-8000-000000000008",
+      "name": "Post to Slack / Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Weekday 8AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Configure Competitor Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Competitor Feeds": {
+      "main": [
+        [
+          {
+            "node": "Split Feed List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Feed List": {
+      "main": [
+        [
+          {
+            "node": "Fetch RSS Entries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch RSS Entries": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate & Filter Recent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate & Filter Recent": {
+      "main": [
+        [
+          {
+            "node": "Has New Articles?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Articles?": {
+      "main": [
+        [
+          {
+            "node": "Summarize with OpenAI API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Summarize with OpenAI API": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack / Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "WorkflowBench"
+    },
+    {
+      "name": "FREE-001"
+    }
+  ]
+}

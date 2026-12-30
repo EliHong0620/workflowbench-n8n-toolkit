@@ -1,0 +1,792 @@
+{
+  "source": "https://blankhz.fun/calculator",
+  "auditedDate": "2026-12-29",
+  "license": "MIT",
+  "note": "Audited December 2026 public pricing across 8 automation platforms (10 cloud & self-hosted options). Official prices change; verify on vendor pricing pages before subscribing.",
+  "baselines": {
+    "2500_runs_x_6_steps_ai_annual": [
+      {
+        "slug": "latenode",
+        "name": "Latenode",
+        "monthlyUsd": 0,
+        "annualUsd": 0,
+        "recommendedTier": "Free (10K CPU sec)",
+        "estimatedUnits": 7250,
+        "unitLabel": "CPU seconds / mo"
+      },
+      {
+        "slug": "n8n-self-hosted",
+        "name": "n8n Self-Hosted",
+        "monthlyUsd": 6,
+        "annualUsd": 72,
+        "recommendedTier": "2 vCPU / 4 GB VPS",
+        "estimatedUnits": 2500,
+        "unitLabel": "Flat VPS cost"
+      },
+      {
+        "slug": "activepieces-self-hosted",
+        "name": "Activepieces Self-Hosted",
+        "monthlyUsd": 6,
+        "annualUsd": 72,
+        "recommendedTier": "2 vCPU / 4 GB VPS",
+        "estimatedUnits": 2500,
+        "unitLabel": "Flat VPS cost"
+      },
+      {
+        "slug": "activepieces-cloud",
+        "name": "Activepieces Cloud",
+        "monthlyUsd": 16,
+        "annualUsd": 192,
+        "recommendedTier": "Plus 10K",
+        "estimatedUnits": 5000,
+        "unitLabel": "Credits / mo"
+      },
+      {
+        "slug": "pabbly",
+        "name": "Pabbly Connect",
+        "monthlyUsd": 16,
+        "annualUsd": 192,
+        "recommendedTier": "Standard 10K",
+        "estimatedUnits": 10000,
+        "unitLabel": "Tasks / mo"
+      },
+      {
+        "slug": "n8n-cloud",
+        "name": "n8n Cloud",
+        "monthlyUsd": 20,
+        "annualUsd": 240,
+        "recommendedTier": "Starter 2.5K",
+        "estimatedUnits": 2500,
+        "unitLabel": "Executions / mo"
+      },
+      {
+        "slug": "make",
+        "name": "Make",
+        "monthlyUsd": 21,
+        "annualUsd": 252,
+        "recommendedTier": "Core 20K",
+        "estimatedUnits": 17500,
+        "unitLabel": "Credits (Ops) / mo"
+      },
+      {
+        "slug": "zapier",
+        "name": "Zapier",
+        "monthlyUsd": 129,
+        "annualUsd": 1548,
+        "recommendedTier": "Professional 10K",
+        "estimatedUnits": 10000,
+        "unitLabel": "Tasks / mo"
+      },
+      {
+        "slug": "gumloop",
+        "name": "Gumloop",
+        "monthlyUsd": 199.5,
+        "annualUsd": 2394,
+        "recommendedTier": "Standard Pro 20K (via docs) + overage",
+        "estimatedUnits": 52500,
+        "unitLabel": "Credits / mo"
+      },
+      {
+        "slug": "lindy",
+        "name": "Lindy AI",
+        "monthlyUsd": 399.98,
+        "annualUsd": 4799.76,
+        "recommendedTier": "Team 70K",
+        "estimatedUnits": 60000,
+        "unitLabel": "Credits / mo"
+      }
+    ],
+    "5000_runs_x_8_steps_ai_annual": [
+      {
+        "slug": "latenode",
+        "name": "Latenode",
+        "monthlyUsd": 0.96,
+        "annualUsd": 11.52,
+        "recommendedTier": "Pay-as-You-Go",
+        "estimatedUnits": 18000,
+        "unitLabel": "CPU seconds / mo"
+      },
+      {
+        "slug": "n8n-self-hosted",
+        "name": "n8n Self-Hosted",
+        "monthlyUsd": 6,
+        "annualUsd": 72,
+        "recommendedTier": "2 vCPU / 4 GB VPS",
+        "estimatedUnits": 5000,
+        "unitLabel": "Flat VPS cost"
+      },
+      {
+        "slug": "activepieces-self-hosted",
+        "name": "Activepieces Self-Hosted",
+        "monthlyUsd": 6,
+        "annualUsd": 72,
+        "recommendedTier": "2 vCPU / 4 GB VPS",
+        "estimatedUnits": 5000,
+        "unitLabel": "Flat VPS cost"
+      },
+      {
+        "slug": "activepieces-cloud",
+        "name": "Activepieces Cloud",
+        "monthlyUsd": 16,
+        "annualUsd": 192,
+        "recommendedTier": "Plus 10K",
+        "estimatedUnits": 10000,
+        "unitLabel": "Credits / mo"
+      },
+      {
+        "slug": "n8n-cloud",
+        "name": "n8n Cloud",
+        "monthlyUsd": 50,
+        "annualUsd": 600,
+        "recommendedTier": "Pro 10K",
+        "estimatedUnits": 5000,
+        "unitLabel": "Executions / mo"
+      },
+      {
+        "slug": "pabbly",
+        "name": "Pabbly Connect",
+        "monthlyUsd": 69,
+        "annualUsd": 828,
+        "recommendedTier": "Unlimited (Fair Use)",
+        "estimatedUnits": 30000,
+        "unitLabel": "Tasks / mo"
+      },
+      {
+        "slug": "make",
+        "name": "Make",
+        "monthlyUsd": 72,
+        "annualUsd": 864,
+        "recommendedTier": "Core 80K",
+        "estimatedUnits": 45000,
+        "unitLabel": "Credits (Ops) / mo"
+      },
+      {
+        "slug": "zapier",
+        "name": "Zapier",
+        "monthlyUsd": 289,
+        "annualUsd": 3468,
+        "recommendedTier": "Professional 50K",
+        "estimatedUnits": 30000,
+        "unitLabel": "Tasks / mo"
+      },
+      {
+        "slug": "gumloop",
+        "name": "Gumloop",
+        "monthlyUsd": 537,
+        "annualUsd": 6444,
+        "recommendedTier": "Standard Pro 20K (via docs) + overage",
+        "estimatedUnits": 120000,
+        "unitLabel": "Credits / mo"
+      },
+      {
+        "slug": "lindy",
+        "name": "Lindy AI",
+        "monthlyUsd": 999.95,
+        "annualUsd": 11999.4,
+        "recommendedTier": "Team 175K",
+        "estimatedUnits": 160000,
+        "unitLabel": "Credits / mo"
+      }
+    ]
+  },
+  "platforms": [
+    {
+      "slug": "zapier",
+      "name": "Zapier",
+      "category": "Classic iPaaS",
+      "officialPricingUrl": "https://zapier.com/pricing",
+      "billingUnit": "task",
+      "billingUnitLabel": "Tasks / mo",
+      "billingRuleSummary": "Triggers, filters, and paths are free; every successful action step consumes 1 task.",
+      "selfHostable": false,
+      "openSource": false,
+      "freeTierSummary": "100 tasks/mo (2-step Zaps only)",
+      "startingPaidAnnualUsd": 19.99,
+      "startingPaidMonthlyUsd": 29.99,
+      "pricingVerifiedDate": "2026-12-28",
+      "tiers": [
+        {
+          "name": "Free (2-step only)",
+          "annualMonthlyUsd": 0,
+          "monthlyUsd": 0,
+          "includedUnits": 100,
+          "notes": "2-step Zaps only"
+        },
+        {
+          "name": "Professional 750",
+          "annualMonthlyUsd": 19.99,
+          "monthlyUsd": 29.99,
+          "includedUnits": 750
+        },
+        {
+          "name": "Professional 1.5K",
+          "annualMonthlyUsd": 39,
+          "monthlyUsd": 58.5,
+          "includedUnits": 1500
+        },
+        {
+          "name": "Professional 2K",
+          "annualMonthlyUsd": 49,
+          "monthlyUsd": 73.5,
+          "includedUnits": 2000
+        },
+        {
+          "name": "Professional 5K",
+          "annualMonthlyUsd": 89,
+          "monthlyUsd": 133.5,
+          "includedUnits": 5000
+        },
+        {
+          "name": "Professional 10K",
+          "annualMonthlyUsd": 129,
+          "monthlyUsd": 193.5,
+          "includedUnits": 10000
+        },
+        {
+          "name": "Professional 20K",
+          "annualMonthlyUsd": 189,
+          "monthlyUsd": 283.5,
+          "includedUnits": 20000
+        },
+        {
+          "name": "Professional 50K",
+          "annualMonthlyUsd": 289,
+          "monthlyUsd": 433.5,
+          "includedUnits": 50000
+        },
+        {
+          "name": "Professional 100K",
+          "annualMonthlyUsd": 489,
+          "monthlyUsd": 733.5,
+          "includedUnits": 100000
+        },
+        {
+          "name": "Professional 200K",
+          "annualMonthlyUsd": 769,
+          "monthlyUsd": 1149,
+          "includedUnits": 200000
+        },
+        {
+          "name": "Professional 300K",
+          "annualMonthlyUsd": 1069,
+          "monthlyUsd": 1599,
+          "includedUnits": 300000
+        },
+        {
+          "name": "Professional 400K",
+          "annualMonthlyUsd": 1269,
+          "monthlyUsd": 1899,
+          "includedUnits": 400000
+        },
+        {
+          "name": "Professional 500K",
+          "annualMonthlyUsd": 1499,
+          "monthlyUsd": 2199,
+          "includedUnits": 500000
+        },
+        {
+          "name": "Professional 750K",
+          "annualMonthlyUsd": 1999,
+          "monthlyUsd": 2999,
+          "includedUnits": 750000
+        },
+        {
+          "name": "Professional 1M",
+          "annualMonthlyUsd": 2199,
+          "monthlyUsd": 3299,
+          "includedUnits": 1000000
+        },
+        {
+          "name": "Professional 1.25M",
+          "annualMonthlyUsd": 2599,
+          "monthlyUsd": 3899,
+          "includedUnits": 1250000
+        },
+        {
+          "name": "Professional 1.5M",
+          "annualMonthlyUsd": 2999,
+          "monthlyUsd": 4499,
+          "includedUnits": 1500000
+        },
+        {
+          "name": "Professional 1.75M",
+          "annualMonthlyUsd": 3199,
+          "monthlyUsd": 4799,
+          "includedUnits": 1750000
+        },
+        {
+          "name": "Professional 2M",
+          "annualMonthlyUsd": 3389,
+          "monthlyUsd": 5099,
+          "includedUnits": 2000000
+        }
+      ]
+    },
+    {
+      "slug": "make",
+      "name": "Make",
+      "category": "Visual Automation",
+      "officialPricingUrl": "https://www.make.com/en/pricing",
+      "billingUnit": "credit-op",
+      "billingUnitLabel": "Credits (Ops) / mo",
+      "billingRuleSummary": "Triggers and every executed module step each consume 1 credit (formerly operations).",
+      "selfHostable": false,
+      "openSource": false,
+      "freeTierSummary": "1,000 credits/mo, up to 2 active scenarios",
+      "startingPaidAnnualUsd": 12,
+      "startingPaidMonthlyUsd": 16,
+      "pricingVerifiedDate": "2026-12-28",
+      "tiers": [
+        {
+          "name": "Free",
+          "annualMonthlyUsd": 0,
+          "monthlyUsd": 0,
+          "includedUnits": 1000
+        },
+        {
+          "name": "Core 10K",
+          "annualMonthlyUsd": 12,
+          "monthlyUsd": 16,
+          "includedUnits": 10000
+        },
+        {
+          "name": "Core 20K",
+          "annualMonthlyUsd": 21,
+          "monthlyUsd": 28,
+          "includedUnits": 20000
+        },
+        {
+          "name": "Core 40K",
+          "annualMonthlyUsd": 38,
+          "monthlyUsd": 51,
+          "includedUnits": 40000
+        },
+        {
+          "name": "Core 80K",
+          "annualMonthlyUsd": 72,
+          "monthlyUsd": 97,
+          "includedUnits": 80000
+        },
+        {
+          "name": "Core 150K",
+          "annualMonthlyUsd": 129,
+          "monthlyUsd": 175,
+          "includedUnits": 150000
+        },
+        {
+          "name": "Core 300K",
+          "annualMonthlyUsd": 237,
+          "monthlyUsd": 321,
+          "includedUnits": 300000
+        },
+        {
+          "name": "Pro 500K",
+          "annualMonthlyUsd": 533,
+          "monthlyUsd": 724,
+          "includedUnits": 500000,
+          "overagePerUnitUsd": 0.0011
+        }
+      ]
+    },
+    {
+      "slug": "n8n-cloud",
+      "name": "n8n Cloud",
+      "category": "Open-Source / Self-Host",
+      "officialPricingUrl": "https://n8n.io/pricing/",
+      "billingUnit": "execution",
+      "billingUnitLabel": "Executions / mo",
+      "billingRuleSummary": "1 full workflow run = 1 execution, whether it has 3 nodes or 50 nodes with loops.",
+      "selfHostable": true,
+      "openSource": true,
+      "freeTierSummary": "14-day cloud trial (free unlimited Community Edition when self-hosted)",
+      "startingPaidAnnualUsd": 20,
+      "startingPaidMonthlyUsd": 24,
+      "pricingVerifiedDate": "2026-12-28",
+      "tiers": [
+        {
+          "name": "Starter 2.5K",
+          "annualMonthlyUsd": 20,
+          "monthlyUsd": 24,
+          "includedUnits": 2500
+        },
+        {
+          "name": "Pro 10K",
+          "annualMonthlyUsd": 50,
+          "monthlyUsd": 60,
+          "includedUnits": 10000
+        },
+        {
+          "name": "Pro 50K",
+          "annualMonthlyUsd": 145,
+          "monthlyUsd": 174,
+          "includedUnits": 50000,
+          "overagePerUnitUsd": 0.003
+        }
+      ]
+    },
+    {
+      "slug": "n8n-self-hosted",
+      "name": "n8n Self-Hosted",
+      "category": "Open-Source / Self-Host",
+      "officialPricingUrl": "https://docs.n8n.io/hosting/",
+      "billingUnit": "vps-flat",
+      "billingUnitLabel": "Flat VPS cost",
+      "billingRuleSummary": "Free Community Edition license; pay only flat VPS hosting ($6–$30/mo depending on throughput).",
+      "selfHostable": true,
+      "openSource": true,
+      "freeTierSummary": "$0 software license (BYO VPS from ~$6/mo)",
+      "startingPaidAnnualUsd": 6,
+      "startingPaidMonthlyUsd": 6,
+      "pricingVerifiedDate": "2026-12-28",
+      "tiers": [
+        {
+          "name": "2 vCPU / 4 GB VPS",
+          "annualMonthlyUsd": 6,
+          "monthlyUsd": 6,
+          "includedUnits": 50000,
+          "notes": "e.g. Hetzner / Vultr / DigitalOcean"
+        },
+        {
+          "name": "4 vCPU / 8 GB VPS",
+          "annualMonthlyUsd": 15,
+          "monthlyUsd": 15,
+          "includedUnits": 250000
+        },
+        {
+          "name": "8 vCPU / 16 GB VPS",
+          "annualMonthlyUsd": 30,
+          "monthlyUsd": 30,
+          "includedUnits": 1000000,
+          "overagePerUnitUsd": 0.00003
+        }
+      ]
+    },
+    {
+      "slug": "activepieces-cloud",
+      "name": "Activepieces Cloud",
+      "category": "Open-Source / Self-Host",
+      "officialPricingUrl": "https://www.activepieces.com/pricing",
+      "billingUnit": "credit-run",
+      "billingUnitLabel": "Credits / mo",
+      "billingRuleSummary": "1 credit per flow run (+1 credit per AI step even with BYO AI keys; hosted AI converts model spend to credits). Overage is $0.007/credit.",
+      "selfHostable": true,
+      "openSource": true,
+      "freeTierSummary": "1,000 credits/mo, unlimited flows, up to 5 users (no card)",
+      "startingPaidAnnualUsd": 16,
+      "startingPaidMonthlyUsd": 20,
+      "pricingVerifiedDate": "2026-12-29",
+      "tiers": [
+        {
+          "name": "Free",
+          "annualMonthlyUsd": 0,
+          "monthlyUsd": 0,
+          "includedUnits": 1000,
+          "notes": "Unlimited flows, 5 users, no card"
+        },
+        {
+          "name": "Plus 10K",
+          "annualMonthlyUsd": 16,
+          "monthlyUsd": 20,
+          "includedUnits": 10000,
+          "overagePerUnitUsd": 0.007,
+          "notes": "Annual saves 2 months; 5 users, BYO AI keys"
+        },
+        {
+          "name": "Team 50K",
+          "annualMonthlyUsd": 166,
+          "monthlyUsd": 200,
+          "includedUnits": 50000,
+          "overagePerUnitUsd": 0.007,
+          "notes": "25 users, SSO"
+        }
+      ]
+    },
+    {
+      "slug": "activepieces-self-hosted",
+      "name": "Activepieces Self-Hosted",
+      "category": "Open-Source / Self-Host",
+      "officialPricingUrl": "https://www.activepieces.com/docs/install/overview",
+      "billingUnit": "vps-flat",
+      "billingUnitLabel": "Flat VPS cost",
+      "billingRuleSummary": "MIT open-source core; pay only flat VPS compute ($6–$30/mo).",
+      "selfHostable": true,
+      "openSource": true,
+      "freeTierSummary": "$0 MIT license (BYO VPS from ~$6/mo)",
+      "startingPaidAnnualUsd": 6,
+      "startingPaidMonthlyUsd": 6,
+      "pricingVerifiedDate": "2026-12-28",
+      "tiers": [
+        {
+          "name": "2 vCPU / 4 GB VPS",
+          "annualMonthlyUsd": 6,
+          "monthlyUsd": 6,
+          "includedUnits": 50000
+        },
+        {
+          "name": "4 vCPU / 8 GB VPS",
+          "annualMonthlyUsd": 15,
+          "monthlyUsd": 15,
+          "includedUnits": 250000
+        },
+        {
+          "name": "8 vCPU / 16 GB VPS",
+          "annualMonthlyUsd": 30,
+          "monthlyUsd": 30,
+          "includedUnits": 1000000,
+          "overagePerUnitUsd": 0.00003
+        }
+      ]
+    },
+    {
+      "slug": "latenode",
+      "name": "Latenode",
+      "category": "Developer / Runtime",
+      "officialPricingUrl": "https://latenode.com/pricing-plans",
+      "billingUnit": "cpu-second",
+      "billingUnitLabel": "CPU seconds / mo",
+      "billingRuleSummary": "Unified PAYG ($0 base): first 10,000 CPU sec/mo free, then 8 marginal brackets from $0.12 down to $0.05 per 1,000 CPU sec. Unlimited active workflows ($2 card verification deposit).",
+      "selfHostable": false,
+      "openSource": false,
+      "freeTierSummary": "10,000 free CPU sec/mo, unlimited active workflows ($2 card check credited to balance)",
+      "startingPaidAnnualUsd": 0,
+      "startingPaidMonthlyUsd": 0,
+      "pricingVerifiedDate": "2026-12-29",
+      "tiers": [
+        {
+          "name": "Free Allowance (0–10K sec)",
+          "annualMonthlyUsd": 0,
+          "monthlyUsd": 0,
+          "includedUnits": 10000,
+          "notes": "Resets monthly; unlimited workflows; $2 card check deposit"
+        },
+        {
+          "name": "PAYG 100K CPU sec",
+          "annualMonthlyUsd": 10.8,
+          "monthlyUsd": 10.8,
+          "includedUnits": 100000,
+          "notes": "$0.12 per 1K CPU sec (10K–100K bracket)"
+        },
+        {
+          "name": "PAYG 200K CPU sec",
+          "annualMonthlyUsd": 21.8,
+          "monthlyUsd": 21.8,
+          "includedUnits": 200000,
+          "notes": "$0.11 per 1K CPU sec (100K–200K bracket)"
+        },
+        {
+          "name": "PAYG 400K CPU sec",
+          "annualMonthlyUsd": 40.8,
+          "monthlyUsd": 40.8,
+          "includedUnits": 400000,
+          "notes": "$0.10 (200K–300K), then $0.09 (300K–400K)"
+        },
+        {
+          "name": "PAYG 1M CPU sec",
+          "annualMonthlyUsd": 83.8,
+          "monthlyUsd": 83.8,
+          "includedUnits": 1000000,
+          "notes": "$0.08 (400K–500K), then $0.07 (500K–1M)"
+        },
+        {
+          "name": "PAYG 4M CPU sec",
+          "annualMonthlyUsd": 263.8,
+          "monthlyUsd": 263.8,
+          "includedUnits": 4000000,
+          "notes": "$0.06 (1M–5M); drops to $0.05/1K above 5M"
+        }
+      ]
+    },
+    {
+      "slug": "pabbly",
+      "name": "Pabbly Connect",
+      "category": "Classic iPaaS",
+      "officialPricingUrl": "https://www.pabbly.com/connect/",
+      "billingUnit": "task",
+      "billingUnitLabel": "Tasks / mo",
+      "billingRuleSummary": "Triggers, filters, routers, and formatters consume 0 tasks; only external action steps count.",
+      "selfHostable": false,
+      "openSource": false,
+      "freeTierSummary": "100 tasks/mo, unlimited workflows (2-step workflows only)",
+      "startingPaidAnnualUsd": 16,
+      "startingPaidMonthlyUsd": 19,
+      "pricingVerifiedDate": "2026-12-29",
+      "tiers": [
+        {
+          "name": "Free (2-step only)",
+          "annualMonthlyUsd": 0,
+          "monthlyUsd": 0,
+          "includedUnits": 100,
+          "notes": "2-step workflows only; unlimited workflows"
+        },
+        {
+          "name": "Standard 10K",
+          "annualMonthlyUsd": 16,
+          "monthlyUsd": 19,
+          "includedUnits": 10000,
+          "notes": "1-yr annual $16/mo (2-yr $15, 3-yr $14)"
+        },
+        {
+          "name": "Unlimited (Fair Use)",
+          "annualMonthlyUsd": 69,
+          "monthlyUsd": 79,
+          "includedUnits": 7000000,
+          "notes": "Starts at 100K w/ daily self-reset; >7M/mo needs custom"
+        }
+      ]
+    },
+    {
+      "slug": "gumloop",
+      "name": "Gumloop",
+      "category": "AI-Native Agent",
+      "officialPricingUrl": "https://www.gumloop.com/pricing",
+      "billingUnit": "ai-credit",
+      "billingUnitLabel": "Credits / mo",
+      "billingRuleSummary": "Official docs list Standard Pro at $37/mo (20,000 credits, opt-in $0.005/credit overage up to 1M cap, +8% orchestration fee & ~5 credits/min compute). Public /pricing currently shows Enterprise (custom) only.",
+      "selfHostable": false,
+      "openSource": false,
+      "freeTierSummary": "14-day card-required trial (Standard Pro via docs; gumloop.com/pricing shows Enterprise only)",
+      "startingPaidAnnualUsd": 37,
+      "startingPaidMonthlyUsd": 37,
+      "pricingVerifiedDate": "2026-12-29",
+      "tiers": [
+        {
+          "name": "Standard Pro 20K (via docs)",
+          "annualMonthlyUsd": 37,
+          "monthlyUsd": 37,
+          "includedUnits": 20000,
+          "overagePerUnitUsd": 0.005,
+          "notes": "Opt-in overage up to 1M/mo; public /pricing lists Enterprise only"
+        }
+      ]
+    },
+    {
+      "slug": "lindy",
+      "name": "Lindy AI",
+      "category": "AI-Native Agent",
+      "officialPricingUrl": "https://www.lindy.ai/pricing",
+      "billingUnit": "ai-credit",
+      "billingUnitLabel": "Credits / mo",
+      "billingRuleSummary": "Monthly-only per active user from $49.99/mo (5,000 pooled credits) across 14 tiers up to 1.75M credits. Pauses at limit; manual $10/1K top-up. Everyday asks use 2–250 credits.",
+      "selfHostable": false,
+      "openSource": false,
+      "freeTierSummary": "$50 in free trial credits (7 days; paid billing starts after trial unless canceled)",
+      "startingPaidAnnualUsd": 49.99,
+      "startingPaidMonthlyUsd": 49.99,
+      "pricingVerifiedDate": "2026-12-29",
+      "tiers": [
+        {
+          "name": "Team 5K",
+          "annualMonthlyUsd": 49.99,
+          "monthlyUsd": 49.99,
+          "includedUnits": 5000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 6K",
+          "annualMonthlyUsd": 59.99,
+          "monthlyUsd": 59.99,
+          "includedUnits": 6000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 7K",
+          "annualMonthlyUsd": 69.99,
+          "monthlyUsd": 69.99,
+          "includedUnits": 7000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 8K",
+          "annualMonthlyUsd": 79.99,
+          "monthlyUsd": 79.99,
+          "includedUnits": 8000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 15K",
+          "annualMonthlyUsd": 99.99,
+          "monthlyUsd": 99.99,
+          "includedUnits": 15000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 20K",
+          "annualMonthlyUsd": 149.99,
+          "monthlyUsd": 149.99,
+          "includedUnits": 20000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 35K",
+          "annualMonthlyUsd": 199.99,
+          "monthlyUsd": 199.99,
+          "includedUnits": 35000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 45K",
+          "annualMonthlyUsd": 299.99,
+          "monthlyUsd": 299.99,
+          "includedUnits": 45000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 70K",
+          "annualMonthlyUsd": 399.98,
+          "monthlyUsd": 399.98,
+          "includedUnits": 70000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 105K",
+          "annualMonthlyUsd": 599.97,
+          "monthlyUsd": 599.97,
+          "includedUnits": 105000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 175K",
+          "annualMonthlyUsd": 999.95,
+          "monthlyUsd": 999.95,
+          "includedUnits": 175000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 350K",
+          "annualMonthlyUsd": 1999.9,
+          "monthlyUsd": 1999.9,
+          "includedUnits": 350000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 700K",
+          "annualMonthlyUsd": 3999.8,
+          "monthlyUsd": 3999.8,
+          "includedUnits": 700000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        },
+        {
+          "name": "Team 1.75M",
+          "annualMonthlyUsd": 9999.5,
+          "monthlyUsd": 9999.5,
+          "includedUnits": 1750000,
+          "overagePerUnitUsd": 0.01,
+          "notes": "Pauses at limit; manual $10/1K top-up"
+        }
+      ]
+    }
+  ]
+}
