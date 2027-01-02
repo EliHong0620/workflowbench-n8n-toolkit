@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2026.12",
-  "auditedDate": "2026-12-30",
+  "auditedDate": "2026-12-29",
   "license": "MIT",
   "source": "https://blankhz.fun/calculator",
   "repository": "https://github.com/EliHong0620/workflowbench-n8n-toolkit",
@@ -551,6 +551,7 @@
       "monthlyRuns": 1000,
       "stepsPerWorkflow": 5,
       "includesAiSteps": true,
+      "aiCallsPerRun": 1,
       "annualBilling": [
         {
           "slug": "latenode",
@@ -721,6 +722,7 @@
       "monthlyRuns": 2500,
       "stepsPerWorkflow": 6,
       "includesAiSteps": true,
+      "aiCallsPerRun": 1,
       "annualBilling": [
         {
           "slug": "latenode",
@@ -891,6 +893,7 @@
       "monthlyRuns": 5000,
       "stepsPerWorkflow": 8,
       "includesAiSteps": true,
+      "aiCallsPerRun": 1,
       "annualBilling": [
         {
           "slug": "latenode",
@@ -1061,6 +1064,7 @@
       "monthlyRuns": 25000,
       "stepsPerWorkflow": 12,
       "includesAiSteps": true,
+      "aiCallsPerRun": 1,
       "annualBilling": [
         {
           "slug": "n8n-self-hosted",
